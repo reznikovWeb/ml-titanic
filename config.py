@@ -27,7 +27,7 @@ base_config = {
         "test_size": 0.2,
     },
     "model": {
-        "name": NNModel.MLP,
+        "name": ClassicModels.LG_REGRESSION,
         "params": {},
     },
 }
@@ -71,12 +71,8 @@ def create_config(
 
         config["training"] = deepcopy(config_training)
 
-    # Добавляем grid_search
-    if config_grid_search is not None:
-        config["search"] = deepcopy(config_grid_search["search"])
-    else:
-        config.setdefault("search", {"param_grid": {}})
-
+    config["search"] = deepcopy((config_grid_search or {}).get("search", {}))
+    config["search"].setdefault("param_grid", {})
     return OmegaConf.create(config)
 
 

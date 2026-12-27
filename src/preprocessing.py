@@ -1,4 +1,4 @@
-from typing import cast
+from typing import ClassVar, cast
 
 import numpy as np
 import pandas as pd
@@ -11,8 +11,14 @@ from sklearn.utils.validation import check_is_fitted
 class TitanicPreprocessor(TransformerMixin, BaseEstimator):
     """Подготовка числовых признаков с обучением статистик и категорий на train."""
 
-    NUMERICAL_FEATURES = ["Age", "SibSp", "Parch", "Fare", "Fsize"]
-    CATEGORICAL_FEATURES = ["Title", "Family_size", "Embarked", "Pclass", "Sex"]
+    NUMERICAL_FEATURES: ClassVar[list[str]] = ["Age", "SibSp", "Parch", "Fare", "Fsize"]
+    CATEGORICAL_FEATURES: ClassVar[list[str]] = [
+        "Title",
+        "Family_size",
+        "Embarked",
+        "Pclass",
+        "Sex",
+    ]
 
     def fit(self, X: pd.DataFrame, y=None):
         data = self._build_features(X)
@@ -88,10 +94,3 @@ class TitanicPreprocessor(TransformerMixin, BaseEstimator):
         data["Family_size"] = (data["Fsize"] < 5).astype(int)
 
         return data
-
-
-if __name__ == "main":
-    data = pd.read_csv("../data/train.csv")
-    preprocessor = TitanicPreprocessor()
-    preprocessor.fit(data)
-    X = preprocessor.transform(data)
